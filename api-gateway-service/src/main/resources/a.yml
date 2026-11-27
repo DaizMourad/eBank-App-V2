@@ -1,0 +1,14 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: cutomer-service
+              uri: lb://COSTOMER-SERVICE
+              predicates:
+               - Path=/api/customers/**
+            - id: account-service
+              uri: lb://ACCOUNT-SERVICE
+              predicates:
+                - Path=/accounts/**
